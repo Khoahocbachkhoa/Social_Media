@@ -59,7 +59,7 @@ CREATE TABLE IF NOT EXISTS posts (
     -- Bài gốc bị xóa -> đặt shared_from_id là null
     -- Chia sẻ 1 bài viết không còn tồn tại
     CONSTRAINT fk_posts_shared_from
-        FOREIGN KEY (shared_from_id) REFERENCES posts(id) ON DELETE SET NULL
+        FOREIGN KEY (shared_from_id) REFERENCES posts(id) ON DELETE SET NULL,
 
     -- Chống tự tham chiếu
     CONSTRAINT ck_posts_no_self_share CHECK (shared_from_id IS NULL OR shared_from_id <> id)
@@ -85,7 +85,7 @@ CREATE TABLE IF NOT EXISTS comments (
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
 
     CONSTRAINT fk_comments_parent
-        FOREIGN KEY (parent_comment_id) REFERENCES comments(id) ON DELETE CASCADE
+        FOREIGN KEY (parent_comment_id) REFERENCES comments(id) ON DELETE CASCADE,
 
     -- Chống tự tham chiếu
     CONSTRAINT ck_comments_no_self_parent CHECK (parent_comment_id IS NULL OR parent_comment_id <> id)
